@@ -1,6 +1,4 @@
-import path from 'path'
 import { mergeConfig } from 'vite'
-const toPath = (_path) => path.join(process.cwd(), _path)
 export default {
   stories: [
     {
@@ -43,31 +41,6 @@ export default {
       ...refs,
     }
   },
-  // webpackFinal: async config => {
-  //   return {
-  //     ...config,
-  //     resolve: {
-  //       ...config.resolve,
-  //       mainFields: config.resolve.mainFields.concat(['source']),
-  //       alias: {
-  //         ...config.resolve.alias,
-  //         '@emotion/core': toPath('../../node_modules/@emotion/react'),
-  //         'emotion-theming': toPath('../../node_modules/@emotion/react')
-  //       }
-  //     },
-  //     module: {
-  //       ...config.module,
-  //       rules: config.module.rules.concat([{
-  //         test: /\.mjs$/,
-  //         include: /node_modules/,
-  //         type: 'javascript/auto'
-  //       }])
-  //     },
-  //     plugins: config.plugins.concat([new webpack.NormalModuleReplacementPlugin(/\@saas-ui\/(pro|onboarding)$/, resource => {
-  //       resource.request = resource.request + '/src';
-  //     })])
-  //   };
-  // },
   async viteFinal(config) {
     // Merge custom configuration into the default config
     return mergeConfig(config, {
