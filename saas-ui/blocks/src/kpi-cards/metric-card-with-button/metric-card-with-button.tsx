@@ -7,53 +7,46 @@ import {
   HStack,
   Icon,
   Stat,
-  StatDownArrow,
   StatHelpText,
   StatLabel,
   StatNumber,
-  StatUpArrow,
 } from '@chakra-ui/react'
 import { IconBadge } from '@saas-ui/react'
-import { is } from 'date-fns/locale'
 import * as React from 'react'
 import {
-  FiBarChart,
-  FiChevronDown,
-  FiChevronRight,
-  FiChevronUp,
-  FiDollarSign,
-  FiUser,
-} from 'react-icons/fi'
-
-export interface MetricCardWithButtonProps {
-  children: React.ReactNode
-}
+  LuChevronDown,
+  LuChevronRight,
+  LuChevronUp,
+  LuMousePointer,
+  LuUsers,
+  LuWallet,
+} from 'react-icons/lu'
 
 const metrics = [
   {
-    label: 'New Users',
+    label: 'Active users',
     value: '1,294',
     difference: '12.4%',
     isPositive: true,
-    icon: FiUser,
+    icon: LuUsers,
   },
   {
     label: 'Sales',
-    value: '$ 1,294',
-    difference: '12.4%',
+    value: '$ 28,294',
+    difference: '4%',
     isPositive: false,
-    icon: FiDollarSign,
+    icon: LuWallet,
   },
   {
-    label: 'Traffic',
+    label: 'Avg. click rate',
     value: '1,294',
     difference: '12.4%',
     isPositive: true,
-    icon: FiBarChart,
+    icon: LuMousePointer,
   },
 ]
 
-export const MetricCardWithButton: React.FC<MetricCardWithButtonProps> = () => {
+export const MetricCardWithButton = () => {
   return (
     <HStack p="8">
       {metrics.map((metric) => (
@@ -82,7 +75,7 @@ const MetricCard: React.FC<MetricCardProps> = (props) => {
           <StatHelpText color="muted">
             {isPositive ? (
               <Flex alignItems="center" gap="1">
-                <Icon as={FiChevronUp} color="green.500" />{' '}
+                <Icon as={LuChevronUp} color="green.500" />{' '}
                 <Box as="span" color="green.500" fontWeight="medium">
                   {difference}
                 </Box>
@@ -90,7 +83,7 @@ const MetricCard: React.FC<MetricCardProps> = (props) => {
               </Flex>
             ) : (
               <Flex alignItems="center" gap="1">
-                <Icon as={FiChevronDown} color="red.500" />{' '}
+                <Icon as={LuChevronDown} color="red.500" />{' '}
                 <Box as="span" color="red.500" fontWeight="medium">
                   {difference}
                 </Box>
@@ -115,7 +108,7 @@ const MetricCard: React.FC<MetricCardProps> = (props) => {
         </Stat>
       </CardBody>
       <Button
-        rightIcon={<FiChevronRight />}
+        rightIcon={<LuChevronRight />}
         borderTopRadius="0"
         justifyContent="space-between"
         fontWeight="medium"

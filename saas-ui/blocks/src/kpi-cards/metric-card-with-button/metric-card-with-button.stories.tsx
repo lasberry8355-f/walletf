@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Meta } from '@storybook/react'
 
 export default {
-  title: 'Templates/Kpi-cards/MetricCardWithButton',
+  title: 'Templates/KPI Cards/MetricCardWithButton',
   decorators: [(Story) => <Story />],
 } as Meta
 
