@@ -11,7 +11,7 @@ import {
   Tabs,
 } from '@chakra-ui/react'
 
-import { FaDiscord, FaGithub, FaTwitter } from 'react-icons/fa'
+import { FaTelegram, FaGithub, FaTwitter } from 'react-icons/fa'
 
 import {
   Page,
@@ -24,7 +24,7 @@ import {
 
 import { IntroTour } from '../components/intro-tour'
 
-import { SalesByCountry } from '../components/metrics/sales-by-country'
+import { IndexedChains } from '../components/metrics/indexed-chains'
 import { RevenueChart } from '../components/metrics/revenue-chart'
 import { Activity } from '../components/metrics/activity'
 import { useQuery } from '@tanstack/react-query'
@@ -69,8 +69,6 @@ export function DashboardPage() {
       'dashboard',
       {
         workspace,
-        startDate: dateRange.start.toString(),
-        endDate: dateRange.end.toString(),
       },
     ] as const,
     queryFn: ({ queryKey }) => getDashboard(queryKey[1]),
@@ -94,74 +92,43 @@ export function DashboardPage() {
     <Toolbar className="overview-toolbar" variant="ghost">
       <ToolbarButton
         as="a"
-        href="https://twitter.com/intent/tweet?text=Check%20out%20%40saas_js,%20an%20advanced%20component%20library%20for%20SaaS%20products%20build%20with%20%40chakra_ui.%20https%3A//saas-ui.dev%20"
+        href="https://twitter.com/"
         icon={<FaTwitter />}
         label="Share on Twitter"
       />
       <ToolbarButton
         as="a"
-        href="https://github.com/saas-js/saas-ui"
+        href="https://github.com/"
         icon={<FaGithub />}
         label="Star on Github"
       />
       <ToolbarButton
         as="a"
-        href="https://discord.gg/4PmJGFcAjX"
-        icon={<FaDiscord />}
-        label="Join Discord"
+        href=""
+        icon={<FaTelegram />}
+        label="Join Telegram"
       />
       <ToolbarButton
         as="a"
-        href="https://saas-ui.lemonsqueezy.com/checkout/buy/5c76854f-738a-46b8-b32d-932a97d477f5"
-        label="Buy Pro"
+        href=""
+        label="Submit Labels"
         colorScheme="primary"
-        variant="solid"
+        variant="outline"
         className="pre-order"
       />
     </Toolbar>
   )
 
-  const footer = (
-    <Toolbar justifyContent="flex-start" variant="secondary" size="xs">
-      <SegmentedControl
-        size="xs"
-        segments={[
-          {
-            id: '1d',
-            label: '1d',
-          },
-          {
-            id: '3d',
-            label: '3d',
-          },
-          {
-            id: '7d',
-            label: '7d',
-          },
-          { id: '30d', label: '30d' },
-          { id: 'custom', label: 'Custom' },
-        ]}
-        value={range}
-        onChange={onPresetChange}
-      />
-      <DateRangePicker value={dateRange} onChange={onRangeChange} />
-    </Toolbar>
-  )
-
   return (
     <Page isLoading={isLoading}>
-      <PageHeader
-        title={organization?.name}
-        toolbar={toolbar}
-        footer={footer}
-      />
+      <PageHeader title={organization?.name} toolbar={toolbar} />
       <PageBody
         contentWidth="container.2xl"
         bg="page-body-bg-subtle"
         py={{ base: 4, xl: 8 }}
         px={{ base: 4, xl: 8 }}
       >
-        <IntroTour />
+        {/* <IntroTour /> */}
         <Grid
           templateColumns={['repeat(1, 1fr)', null, null, 'repeat(2, 1fr)']}
           gridAutoColumns="fr1"
@@ -169,7 +136,7 @@ export function DashboardPage() {
           gap={{ base: 4, xl: 8 }}
           pb="8"
         >
-          <GridItem colSpan={{ base: 1, lg: 2 }} maxW="100vw">
+          {/* <GridItem colSpan={{ base: 1, lg: 2 }} maxW="100vw">
             <Card>
               <Tabs variant="unstyled" tabIndex={0}>
                 <TabList
@@ -217,8 +184,8 @@ export function DashboardPage() {
                 </TabPanels>
               </Tabs>
             </Card>
-          </GridItem>
-          <GridItem as={SalesByCountry} data={data?.sales} />
+          </GridItem> */}
+          <GridItem as={IndexedChains} data={data?.walletLabels} />
           <GridItem as={Activity} data={data?.activity} />
         </Grid>
       </PageBody>
